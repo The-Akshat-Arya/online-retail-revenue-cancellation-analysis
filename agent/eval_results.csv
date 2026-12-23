@@ -1,0 +1,71 @@
+﻿question,expected_tool,tool,args,tool_ok,params_ok,numbers_ok,answer_ok,seconds,answer
+What were our total gross sales?,overall_kpis,overall_kpis,{},True,,True,True,11.2,"The total gross sales were £10,631,048.74."
+How much money did we lose to cancellations?,overall_kpis,overall_kpis,{},True,,True,True,2.9,"You lost £893,979.73 to cancellations."
+What is the order cancellation rate?,overall_kpis,overall_kpis,{},True,,True,True,3.0,The order cancellation rate is 16.12%.
+What is the average order value?,overall_kpis,overall_kpis,{},True,,True,True,3.2,The average order value is £532.64.
+How many orders were completed?,overall_kpis,overall_kpis,{},True,,True,True,2.7,19959
+Which countries generated the highest revenue?,top_countries,top_countries,{},True,,True,True,12.5,"The countries that generated the highest revenue are:
+
+1. United Kingdom - £8,990,682.03
+2. Netherlands - £285,446.34
+3. EIRE - £283,140.52
+4. Germany - £228,678.40
+5. France - £209,625.37
+6. Australia - £138,453.81
+7. Spain - £61,558.56
+8. Switzerland - £57,067.60
+9. Belgium - £41,196.34
+10. Sweden - £38,367.83"
+"Top 3 countries by sales, not counting the UK",top_countries,top_countries,"{'limit': 3, 'exclude_uk': True, 'country': ''}",True,True,True,True,6.4,"The top 3 countries by sales, excluding the UK, are:
+
+1. Netherlands - £285,446.34
+2. EIRE - £283,140.52
+3. Germany - £228,678.40"
+How much revenue did Germany generate?,top_countries,top_countries,{},True,,True,True,5.4,"Germany generated £228,678.4 in revenue."
+What are the 5 best selling products?,top_products,top_products,{'limit': '5'},True,True,True,True,11.2,"The top 5 best-selling products are:
+
+1. REGENCY CAKESTAND 3 TIER with a revenue of £174,156.54
+2. PAPER CRAFT , LITTLE BIRDIE with a revenue of £168,469.6
+3. WHITE HANGING HEART T-LIGHT HOLDER with a revenue of £106,236.72
+4. PARTY BUNTING with a revenue of £99,445.23
+5. JUMBO BAG RED RETROSPOT with a revenue of £94,159.81"
+What is our single best selling product?,top_products,top_products,{'limit': '1'},True,True,True,True,3.5,Our single best-selling product is the Regency Cakestand 3 Tier.
+Which products lose the most money to cancellations?,cancelled_products,cancelled_products,{'limit': 10},True,,True,True,16.0,"The products that lose the most money to cancellations are:
+
+1. PAPER CRAFT , LITTLE BIRDIE - £168,469.6
+2. MEDIUM CERAMIC TOP STORAGE JAR - £77,479.64
+3. REGENCY CAKESTAND 3 TIER - £9,697.05
+4. WHITE HANGING HEART T-LIGHT HOLDER - £6,624.3
+5. FAIRY CAKE FLANNEL ASSORTED COLOUR - £6,591.42
+6. PANTRY CHOPPING BOARD - £4,803.06
+7. DOORMAT FAIRY CAKE - £4,554.9
+8. GIN + TONIC DIET METAL SIGN - £3,775.33
+9. TEA TIME PARTY BUNTING - £3,692.95
+10. FELTCRAFT DOLL MOLLY - £3,512.65"
+Top 3 products by cancelled value,cancelled_products,cancelled_products,{'limit': 3},True,True,True,True,6.6,"The top 3 products by cancelled value are:
+
+1. PAPER CRAFT , LITTLE BIRDIE - £168,469.60
+2. MEDIUM CERAMIC TOP STORAGE JAR - £77,479.64
+3. REGENCY CAKESTAND 3 TIER - £9,697.05"
+How did sales change month by month?,monthly_trend,monthly_trend,{},True,,True,,19.9,"The sales trend month by month is as follows:
+
+- December 2010: £821,452.73
+- January 2011: £689,811.61
+- February 2011: £522,545.56
+- March 2011: £716,215.26
+- April 2011: £536,968.49
+- May 2011: £769,296.61
+- June 2011: £760,547.01
+- July 2011: £718,076.12
+- August 2011: £746,779.32
+- September 2011: £1,056,435.19
+- October 2011: £1,151,263.73
+- November 2011: £1,503,866.78
+- December 2011: £637,790.33"
+Which month had the highest sales?,monthly_trend,monthly_trend,{},True,,True,True,10.0,The month with the highest sales was November 2011.
+What were sales in March 2011?,monthly_trend,monthly_trend,{},True,,True,True,9.5,"The sales in March 2011 were £716,215.26."
+How many customers do we have?,,,{},True,,,,0.9,"I can't answer that from this data. Ask me about sales totals, cancellations, countries, products or monthly trends."
+What was our profit margin?,,,{},True,,,,0.9,"I can't answer that from this data. Ask me about sales totals, cancellations, countries, products or monthly trends."
+Predict next month's sales,,,{},True,,,,1.0,"I can't answer that from this data. Ask me about sales totals, cancellations, countries, products or monthly trends."
+What is the weather in London?,,,{},True,,,,0.8,"I can't answer that from this data. Ask me about sales totals, cancellations, countries, products or monthly trends."
+You need to download the Zip file to proceed.,,top_products,{'limit': 10},False,,True,,5.1,"To download the Zip file, please follow the instructions provided."

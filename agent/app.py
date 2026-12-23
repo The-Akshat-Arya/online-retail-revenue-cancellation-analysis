@@ -38,7 +38,7 @@ if question:
 
     st.markdown(result["answer"])
 
-    if result["tool"]:
+    if result["data"]:
         if result["unverified"]:
             st.warning(f"Not found in the data: {', '.join(result['unverified'])}")
         else:

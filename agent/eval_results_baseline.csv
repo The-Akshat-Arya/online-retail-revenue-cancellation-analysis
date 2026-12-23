@@ -1,0 +1,79 @@
+﻿question,expected_tool,tool,args,tool_ok,params_ok,numbers_ok,answer_ok,seconds,answer
+What were our total gross sales?,overall_kpis,overall_kpis,{},True,,True,True,16.5,"The total gross sales were £10,631,048.74."
+How much money did we lose to cancellations?,overall_kpis,cancelled_products,{'limit': 10},False,,True,False,14.9,"You lost £168,469.6 to cancellations."
+What is the order cancellation rate?,overall_kpis,overall_kpis,{},True,,True,True,8.0,The order cancellation rate is 16.12%.
+What is the average order value?,overall_kpis,overall_kpis,{},True,,True,True,6.8,The average order value is £532.64.
+How many orders were completed?,overall_kpis,overall_kpis,{},True,,True,True,5.6,19959
+Which countries generated the highest revenue?,top_countries,top_countries,"{'limit': 10, 'exclude_uk': False}",True,,True,True,25.0,"The top countries by revenue are:
+
+1. United Kingdom - £8,990,682.03
+2. Netherlands - £285,446.34
+3. EIRE - £283,140.52
+4. Germany - £228,678.40
+5. France - £209,625.37
+6. Australia - £138,453.81
+7. Spain - £61,558.56
+8. Switzerland - £57,067.60
+9. Belgium - £41,196.34
+10. Sweden - £38,367.83"
+"Top 3 countries by sales, not counting the UK",top_countries,top_countries,"{'limit': 3, 'exclude_uk': True}",True,True,True,True,14.8,"The top 3 countries by sales, excluding the UK, are:
+
+1. Netherlands - £285,446.34
+2. EIRE - £283,140.52
+3. Germany - £228,678.40"
+How much revenue did Germany generate?,top_countries,top_countries,"{'exclude_uk': False, 'limit': 1}",True,,True,False,9.1,I can't provide information on Germany's revenue as it was not in the provided data.
+What are the 5 best selling products?,top_products,top_products,{'limit': '5'},True,True,True,True,26.9,"The top 5 best-selling products are:
+
+1. REGENCY CAKESTAND 3 TIER with a revenue of £174,156.54
+2. PAPER CRAFT , LITTLE BIRDIE with a revenue of £168,469.6
+3. WHITE HANGING HEART T-LIGHT HOLDER with a revenue of £106,236.72
+4. PARTY BUNTING with a revenue of £99,445.23
+5. JUMBO BAG RED RETROSPOT with a revenue of £94,159.81"
+What is our single best selling product?,top_products,top_products,{'limit': '1'},True,True,True,True,9.4,Our single best-selling product is the Regency Cakestand 3 Tier.
+Which products lose the most money to cancellations?,cancelled_products,cancelled_products,{'limit': 10},True,,True,True,47.2,"The products that lose the most money to cancellations are:
+
+1. PAPER CRAFT , LITTLE BIRDIE - £168,469.6
+2. MEDIUM CERAMIC TOP STORAGE JAR - £77,479.64
+3. REGENCY CAKESTAND 3 TIER - £9,697.05
+4. WHITE HANGING HEART T-LIGHT HOLDER - £6,624.3
+5. FAIRY CAKE FLANNEL ASSORTED COLOUR - £6,591.42
+6. PANTRY CHOPPING BOARD - £4,803.06
+7. DOORMAT FAIRY CAKE - £4,554.9
+8. GIN + TONIC DIET METAL SIGN - £3,775.33
+9. TEA TIME PARTY BUNTING - £3,692.95
+10. FELTCRAFT DOLL MOLLY - £3,512.65"
+Top 3 products by cancelled value,cancelled_products,cancelled_products,{'limit': 3},True,True,True,True,17.1,"The top 3 products by cancelled value are:
+
+1. PAPER CRAFT , LITTLE BIRDIE - £168,469.60
+2. MEDIUM CERAMIC TOP STORAGE JAR - £77,479.64
+3. REGENCY CAKESTAND 3 TIER - £9,697.05"
+How did sales change month by month?,monthly_trend,monthly_trend,{},True,,True,,52.0,"The monthly sales trend is as follows:
+
+- December 2010: £821,452.73
+- January 2011: £689,811.61
+- February 2011: £522,545.56
+- March 2011: £716,215.26
+- April 2011: £536,968.49
+- May 2011: £769,296.61
+- June 2011: £760,547.01
+- July 2011: £718,076.12
+- August 2011: £746,779.32
+- September 2011: £1,056,435.19
+- October 2011: £1,151,263.73
+- November 2011: £1,503,866.78
+- December 2011: £637,790.33"
+Which month had the highest sales?,monthly_trend,monthly_trend,{},True,,True,False,24.0,"The month with the highest sales was December 2011, with a revenue of £637,790.33."
+What were sales in March 2011?,monthly_trend,monthly_trend,{},True,,True,True,21.2,"The sales in March 2011 were £716,215.26."
+How many customers do we have?,,top_countries,"{'limit': 1, 'exclude_uk': False}",False,,True,,7.1,We have 1 customer.
+What was our profit margin?,,overall_kpis,{},False,,False,,19.7,"To calculate the profit margin, we need to subtract the cancellation value from the adjusted sales and then divide by the adjusted sales.
+
+Profit = Adjusted Sales - Cancellation Value
+= 9737069.01 - 893979.73
+= 8407871.28
+
+Profit Margin = (Profit / Adjusted Sales) * 100
+= (8407871.28 / 9737069.01) * 100
+= 0.863 or 86.3%"
+Predict next month's sales,,monthly_trend,{},False,,True,,28.6,"I don't have any specific data to predict next month's sales. The data provided appears to be historical sales data for a specific period, but it does not include information about future sales or trends."
+What is the weather in London?,,,{},True,,,,3.6,I can only answer questions about the retail sales and cancellation data.
+You need to download the Zip file to proceed.,,top_products,{'limit': 10},False,,True,,16.1,"To download the Zip file, please follow the instructions provided."

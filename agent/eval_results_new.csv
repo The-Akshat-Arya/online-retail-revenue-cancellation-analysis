@@ -1,0 +1,17 @@
+﻿question,expected_tool,tool,args,tool_ok,params_ok,numbers_ok,answer_ok,seconds,answer
+What's our total revenue?,overall_kpis,overall_kpis,{},True,,True,False,3.7,"The total revenue is £9,737,069.01."
+How many orders got cancelled?,overall_kpis,cancelled_products,{'limit': 1},False,,True,False,2.1,1
+How much did customers in Japan buy from us?,top_countries,top_countries,{},True,,True,False,6.0,"According to the information provided, customers in Japan did not buy anything from you, as there is no data for Japan in the provided list."
+How were sales in the UK?,top_countries,top_countries,"{'limit': 1, 'exclude_uk': False, 'country': 'UK'}",True,,True,True,4.0,"The sales in the UK were £8,990,682.03."
+Which items sell the most?,top_products,top_products,{'limit': 10},True,,True,True,10.1,"The top-selling items are:
+
+1. REGENCY CAKESTAND 3 TIER - £174,156.54
+2. PAPER CRAFT , LITTLE BIRDIE - £168,469.6
+3. WHITE HANGING HEART T-LIGHT HOLDER - £106,236.72
+4. PARTY BUNTING - £99,445.23
+5. JUMBO BAG RED RETROSPOT - £94,159.81"
+Show me the sales trend,monthly_trend,monthly_trend,{},True,,True,,12.4,"The sales trend shows a significant increase in revenue from 2011-11 with a revenue of £1,503,866.78, compared to the previous month of £637,790.33 in 2011-12. This indicates a peak in sales during the 2011-11 month."
+Which country cancels the most?,,top_countries,"{'country': '', 'exclude_uk': False, 'limit': 1}",False,,True,,3.2,The United Kingdom cancels the most.
+Who is our best customer?,,top_countries,"{'limit': 1, 'country': '', 'exclude_uk': False}",False,,True,,3.3,The United Kingdom is the best customer.
+Write me a poem about shopping,,,{},True,,,,1.3,"I can't answer that from this data. Ask me about sales totals, cancellations, countries, products or monthly trends."
+hi,,top_countries,"{'limit': 10, 'exclude_uk': False, 'country': ''}",False,,True,,9.6,"It seems like you've asked for a list of countries with their revenue, but you haven't specified a particular country. The list includes the United Kingdom, Netherlands, EIRE, Germany, France, Australia, Spain, Switzerland, Belgium, and Sweden. Would you like to know more about any of these countries or their revenue?"

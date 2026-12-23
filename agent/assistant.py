@@ -9,7 +9,7 @@ from tools.analysis import TOOLS
 
 FUNCTIONS = {tool.__name__: tool for tool in TOOLS}
 
-ROUTER = "You answer questions about an online retailer's sales data. Only use a tool if the question is about that data."
+ROUTER = "Pick the tool that answers the question about an online retailer's sales data. If no data tool can answer it, pick cannot_answer."
 
 EXPLAINER = (
     "Answer the question in a few short sentences using only the tool result. "
@@ -17,7 +17,11 @@ EXPLAINER = (
     "Money is in British pounds."
 )
 
-OUT_OF_SCOPE = "I can only answer questions about the retail sales and cancellation data."
+OUT_OF_SCOPE = "I can't answer that from this data. Ask me about sales totals, cancellations, countries, products or monthly trends."
+
+
+def cannot_answer():
+    """Use for customer counts, profit, margin, cost, forecasts or predictions, unrelated topics, and messages that are not a question."""
 
 
 def chat(messages, **extra):
@@ -26,7 +30,7 @@ def chat(messages, **extra):
 
 def ask(question):
     request = {"role": "user", "content": question}
-    choice = chat([{"role": "system", "content": ROUTER}, request], tools=TOOLS)
+    choice = chat([{"role": "system", "content": ROUTER}, request], tools=TOOLS + [cannot_answer])
 
     if not choice.tool_calls or choice.tool_calls[0].function.name not in FUNCTIONS:
         return {"answer": OUT_OF_SCOPE, "tool": None, "args": {}, "data": None, "unverified": []}
@@ -42,6 +46,9 @@ def ask(question):
     except ValueError:
         args = {}
         data = tool()
+
+    if not data:
+        return {"answer": "I found no data for that.", "tool": name, "args": args, "data": None, "unverified": []}
 
     reply = chat(
         [
