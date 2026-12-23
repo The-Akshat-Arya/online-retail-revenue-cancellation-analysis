@@ -1,342 +1,208 @@
 # Online Retail Revenue & Cancellation Analysis
 
-## Project Overview
+An end-to-end analysis of a UK online retailer's transactions, from raw Excel file to Power BI dashboard, with **RetailOps AI**, a local assistant that answers plain-English questions about the same data.
 
-This project analyses transaction data from a UK-based online retailer to understand sales performance, customer activity, international markets, product performance and the financial impact of cancellations.
+**Python · Pandas · MySQL · Power BI · DAX · Ollama · Streamlit**
 
-The complete workflow includes:
-
-- Python data auditing and cleaning
-- MySQL database creation and analysis
-- Power BI data modelling
-- DAX measures
-- Interactive dashboard development
-- Business insight generation
-
-The original dataset contained **541,909 transaction rows** covering the period from **1 December 2010 to 9 December 2011**.
+| Gross sales | Cancellation value | Completed orders | Cancellation rate | Average order value |
+|:---:|:---:|:---:|:---:|:---:|
+| £10.63M | £894K | 19,959 | 16.12% | £532.64 |
 
 ---
 
-## Dashboard Preview
+## Screenshots
 
-![Online Retail Dashboard](dashboard/dashboard-preview.png)
+### Power BI dashboard
 
----
+![Power BI dashboard](dashboard/dashboard-preview.png)
 
-## Business Questions
+### RetailOps AI
 
-The project was designed to answer the following questions:
+![RetailOps AI answering a question](dashboard/agent-answer.png)
 
-- What was the total gross sales revenue?
-- How much revenue was affected by cancellations?
-- How many completed and cancelled orders were recorded?
-- What was the average order value?
-- How did monthly sales and cancellations change over time?
-- Which international markets generated the most revenue?
-- Which products generated the highest sales?
-- Which products produced the greatest cancellation impact?
-- How much revenue came from known and anonymous customers?
+![Number check and chart](dashboard/agent-chart.png)
 
 ---
 
-## Key Performance Indicators
-
-| KPI | Result |
-|---|---:|
-| Gross Sales | £10,631,048.74 |
-| Cancellation Value | £893,979.73 |
-| Adjusted Sales | £9,737,069.01 |
-| Completed Orders | 19,959 |
-| Cancelled Orders | 3,836 |
-| Order Cancellation Rate | 16.12% |
-| Average Order Value | £532.64 |
-| Cleaned Sales Rows | 524,877 |
-| Cancellation Rows | 9,251 |
-
-`Adjusted Sales` is used as an analytical indicator calculated by subtracting cancellation value from gross sales.
-
----
-
-## Dataset
-
-The project uses the **Online Retail** dataset from the UCI Machine Learning Repository.
-
-The dataset contains the following columns:
-
-| Column | Description |
-|---|---|
-| InvoiceNo | Unique invoice number |
-| StockCode | Product code |
-| Description | Product description |
-| Quantity | Number of units purchased or cancelled |
-| InvoiceDate | Transaction date and time |
-| UnitPrice | Price per unit in pounds |
-| CustomerID | Unique customer identifier |
-| Country | Customer country |
-
-December 2011 contains data only through **9 December** and is therefore treated as a partial month.
-
----
-
-## Data Audit
-
-The initial Python audit identified:
-
-| Data-quality issue | Result |
-|---|---:|
-| Total rows | 541,909 |
-| Unique invoices | 25,900 |
-| Unique products | 4,070 |
-| Known customers | 4,372 |
-| Missing descriptions | 1,454 |
-| Missing customer IDs | 135,080 |
-| Exact duplicate rows | 5,268 |
-| Cancelled transaction rows | 9,288 |
-| Negative quantity rows | 10,624 |
-| Non-positive price rows | 2,517 |
-
----
-
-## Data Cleaning
-
-The Python cleaning process:
-
-- removed exact duplicate rows;
-- standardised invoice numbers, stock codes and country names;
-- identified cancelled invoices beginning with `C`;
-- excluded cancelled records from completed sales;
-- removed non-positive quantities;
-- removed zero and negative unit prices;
-- removed records with missing product descriptions;
-- excluded the bad-debt accounting adjustment;
-- replaced missing customer IDs with `-1`;
-- created year, month and year-month fields;
-- calculated transaction revenue;
-- separated completed sales and cancellations;
-- converted cancelled quantities to positive values;
-- calculated cancellation value.
-
-The cleaning script generated:
+## What the project covers
 
 ```text
-sales_transactions.csv
-cancelled_transactions.csv
+Online Retail.xlsx → Python audit and cleaning → clean CSV files
+                                                  ├── MySQL analysis
+                                                  ├── Power BI dashboard
+                                                  └── RetailOps AI
 ```
 
-The complete sales CSV is approximately 59 MB and is not included in the repository. A 10,000-row sample is provided instead.
+The questions behind it:
+
+- How much did the business sell, and how much was lost to cancellations?
+- How did sales and cancellations change month by month?
+- Which international markets and products matter most?
+- How much revenue comes from known and anonymous customers?
 
 ---
 
-## SQL Analysis
+## Key findings
 
-The cleaned data was imported into MySQL using bulk-loading statements.
+- Gross sales were **£10,631,048.74**. Cancellations came to **£893,979.73**, about 8.4% of that, leaving adjusted sales of **£9,737,069.01**.
+- **3,836 orders were cancelled**, an order cancellation rate of 16.12%.
+- Sales climbed sharply in the final quarter, with November 2011 the strongest month.
+- Outside the United Kingdom, the Netherlands and EIRE were the largest markets.
+- `PAPER CRAFT , LITTLE BIRDIE` shows £168,469.60 in sales and the same value in cancellations, so a gross "best seller" list can mislead.
 
-The SQL analysis includes:
+December 2011 only runs to the 9th, so it should not be compared with full months.
 
-1. Overall sales and cancellation KPIs
-2. Monthly sales and cancellation trends
-3. Month-over-month growth
-4. Country-level performance
-5. Top revenue-generating products
-6. Products with the highest cancellation impact
-7. Customer segmentation using `NTILE`
-8. Known versus anonymous customer analysis
+### Recommendations
 
-SQL concepts used include:
-
-- aggregate functions;
-- joins;
-- common table expressions;
-- window functions;
-- conditional aggregation;
-- `CASE` statements;
-- views of monthly and customer performance;
-- ranking and customer segmentation.
+- Investigate products with unusually high cancellation value, checking stock, fulfilment and product descriptions.
+- Plan inventory and fulfilment capacity ahead of September to November.
+- Prioritise the Netherlands, EIRE, Germany and France among international markets.
+- Encourage customer registration, so fewer sales are anonymous.
+- Track cancellation rate and cancellation value together, since they measure different risks.
 
 ---
 
-## Power BI Data Model
+## Data
 
-The Power BI model contains two transaction tables:
+The [Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail) from the UCI Machine Learning Repository: 541,909 rows from 1 December 2010 to 9 December 2011.
 
-- `sales_transactions`
-- `cancelled_transactions`
+| Issue found in the audit | Rows |
+|---|---:|
+| Missing customer ID | 135,080 |
+| Negative quantity | 10,624 |
+| Cancelled transactions | 9,288 |
+| Exact duplicates | 5,268 |
+| Zero or negative price | 2,517 |
+| Missing description | 1,454 |
 
-Shared dimension tables were created for:
-
-- Date
-- Country
-
-The Date and Country dimensions use one-to-many relationships with both transaction tables, allowing the slicers to filter sales and cancellation measures together.
+Cleaning removes duplicates and invalid rows, separates completed sales from cancellations (invoices starting with `C`), marks unknown customers as `-1` and adds revenue and date fields. The result is **524,877 sales rows** and **9,251 cancellation rows**.
 
 ---
 
-## DAX Measures
+## SQL analysis
 
-Important measures include:
+[`sql/analysis_queries.sql`](sql/analysis_queries.sql) covers overall KPIs, monthly trends and month-over-month growth, country performance, top and most cancelled products, customer value segments, and known versus anonymous revenue. It uses CTEs, joins, window functions (`LAG`, `NTILE`), conditional logic and aggregation.
 
-```DAX
-Gross Sales =
-SUM(sales_transactions[Revenue])
-```
+## Power BI model
 
-```DAX
-Completed Orders =
-DISTINCTCOUNT(sales_transactions[InvoiceNo])
-```
+Sales and cancellations are separate tables that share Date and Country dimensions, so one slicer filters both.
 
 ```DAX
-Cancellation Value =
-SUM(cancelled_transactions[CancellationValue])
-```
+Adjusted Sales = [Gross Sales] - [Cancellation Value]
 
-```DAX
-Adjusted Sales =
-[Gross Sales] - [Cancellation Value]
-```
-
-```DAX
 Cancellation Rate =
-DIVIDE(
-    [Cancelled Orders],
-    [Completed Orders] + [Cancelled Orders],
-    0
-)
-```
+DIVIDE([Cancelled Orders], [Completed Orders] + [Cancelled Orders], 0)
 
-```DAX
-Average Order Value =
-DIVIDE(
-    [Gross Sales],
-    [Completed Orders],
-    0
-)
+Average Order Value = DIVIDE([Gross Sales], [Completed Orders], 0)
 ```
 
 ---
 
-## Key Insights
+## RetailOps AI
 
-- Gross sales exceeded **£10.63 million**.
-- Cancellations represented approximately **£894,000** in transaction value.
-- Cancellation value reduced gross sales by approximately **8.4%**.
-- The order cancellation rate was **16.12%**.
-- Sales increased strongly during the final quarter of 2011, with November recording the highest complete-month sales.
-- December 2011 should not be compared directly with full months because the dataset ends on 9 December.
-- The Netherlands and EIRE were the strongest international markets outside the United Kingdom.
-- A relatively small number of products generated a large share of top-product revenue.
-- `PAPER CRAFT, LITTLE BIRDIE` produced the highest product-level cancellation impact.
+Ask a question, get an answer with a chart and the data behind it. Everything runs on your own machine.
 
----
+### How it works
 
-## Business Recommendations
+1. A local model (`llama3.2:3b` on Ollama) reads the question and picks a tool.
+2. The tool calculates the result with pandas. The model does no calculating of its own.
+3. The model writes a short answer from that result.
+4. A number check flags any figure in the answer that is not in the result.
 
-- Investigate products with unusually high cancellation values.
-- Review fulfilment, stock availability and product-description accuracy for cancellation-heavy items.
-- Prioritise high-performing international markets such as the Netherlands, EIRE, Germany and France.
-- Prepare inventory and fulfilment capacity before the high-sales September–November period.
-- Encourage customer registration to reduce anonymous transactions and improve customer-level analysis.
-- Track both order cancellation rate and cancellation value because they measure different business risks.
+### What you can ask
 
----
+| Topic | Example |
+|---|---|
+| Overall KPIs | What is the order cancellation rate? |
+| Countries | Top 3 countries by sales, not counting the UK |
+| Monthly trend | Which month had the highest sales? |
+| Best sellers | What are the 5 best selling products? |
+| Cancellations | Which products lose the most money to cancellations? |
 
-## Repository Structure
+Profit, costs, customer counts and forecasts are outside what it covers.
 
-```text
-online-retail-revenue-cancellation-analysis/
-│
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── dashboard/
-│   ├── online-retail-dashboard.pbix
-│   └── dashboard-preview.png
-│
-├── python/
-│   ├── audit_data.py
-│   ├── clean_data.py
-│   └── create_sample.py
-│
-├── sql/
-│   ├── create_database.sql
-│   ├── import_sales.sql
-│   ├── import_cancellations.sql
-│   └── analysis_queries.sql
-│
-└── data/
-    ├── README.md
-    ├── sales_transactions_sample.csv
-    └── cancelled_transactions.csv
-```
+### Evaluation
+
+| Measure | First run (20) | After fixes (same 20) | Unseen (10) |
+|---|:---:|:---:|:---:|
+| Correct tool | 15/20 | 19/20 | 6/10 |
+| Correct parameters | 4/4 | 4/4 | not scored |
+| Answers passing the number check | 18/19 | 16/16 | 9/9 |
+| Expected figure or name in the answer | 11/14 | 14/14 | 2/5 |
+
+The fixes were made using the first 20 questions, so the unseen column is the fairer guide to real use.
+
+### Limitations
+
+- Vague or unsupported messages such as "hi" or "best customer" can still trigger a data tool.
+- The country filter is not always applied, so a smaller market such as Japan can be missed.
+- The number check confirms a figure exists in the result, not that it is attached to the right item.
+- Each question is answered on its own, with no memory of earlier ones.
 
 ---
 
-## Tools Used
+## Getting started
 
-- Python
-- Pandas
-- MySQL
-- MySQL Workbench
-- Microsoft Power BI
-- DAX
-- Power Query
-- Visual Studio Code
-- Git and GitHub
-
----
-
-## How to Run the Project
-
-### 1. Install Python dependencies
+### 1. Set up
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/The-Akshat-Arya/online-retail-revenue-cancellation-analysis.git
+cd online-retail-revenue-cancellation-analysis
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt -r agent/requirements.txt
 ```
 
-### 2. Download the original dataset
+The activation command is for Windows. On macOS or Linux use `source .venv/bin/activate`.
 
-Download the Online Retail Excel dataset from the UCI Machine Learning Repository.
+### 2. Prepare the data
 
-Place it in the required data location using the filename:
-
-```text
-Online Retail.xlsx
-```
-
-### 3. Audit and clean the data
+Download the dataset, save it as `data/Online Retail.xlsx`, then run:
 
 ```bash
 python python/audit_data.py
 python python/clean_data.py
 ```
 
-### 4. Create the MySQL database
+### 3. Run RetailOps AI
 
-Run:
+Install [Ollama](https://ollama.com), then:
 
-```text
-sql/create_database.sql
+```bash
+ollama pull llama3.2:3b
+python -m streamlit run agent/app.py
 ```
 
-Then run the sales and cancellation import scripts.
+Your browser opens the app. Type a question and press Enter. Open **How this was calculated** to see the tool used and the data it returned. Press `Ctrl+C` in the terminal to stop.
 
-### 5. Run the SQL analysis
+The first answer is slower while the model loads.
 
-```text
-sql/analysis_queries.sql
+### 4. SQL and Power BI
+
+Run `sql/create_database.sql`, then the two import scripts (update the file paths to match your machine), then `sql/analysis_queries.sql`. The dashboard is `dashboard/online_retail_DB.pbix`.
+
+### 5. Tests and evaluation
+
+```bash
+pytest agent
+python agent/evaluate.py
+python agent/evaluate_new.py
 ```
 
-### 6. Open the Power BI dashboard
+---
+
+## Project structure
 
 ```text
-dashboard/online-retail-dashboard.pbix
+├── agent/        RetailOps AI: app, model loop, tools, number check, tests
+├── dashboard/    Power BI file and screenshots
+├── data/         sample and cancellation data
+├── python/       audit and cleaning scripts
+└── sql/          database setup and analysis queries
 ```
 
 ---
 
 ## Author
 
-**Akshat Arya**
-
-Data analytics learner developing skills in Python, SQL, Excel, Power BI and business analysis.
+**Akshat Arya** · [GitHub](https://github.com/The-Akshat-Arya) · [LinkedIn](https://linkedin.com/in/akshat-arya-a6644740b)
