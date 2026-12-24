@@ -146,8 +146,8 @@ The fixes were made using the first 20 questions, so the unseen column is the fa
 ### 1. Set up
 
 ```bash
-git clone https://github.com/The-Akshat-Arya/online-retail-revenue-cancellation-analysis.git
-cd online-retail-revenue-cancellation-analysis
+git clone https://github.com/The-Akshat-Arya/online-retail-analytics-ai.git
+cd online-retail-analytics-ai
 python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt -r agent/requirements.txt
